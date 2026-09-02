@@ -20,34 +20,34 @@
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header">
-                <h1 class="modal-title" id="cbSetUpModalLabel">CollectionBuilder-Sheets Config</h1>
+                <h1 class="modal-title" id="cbSetUpModalLabel">University Museums Digital Collection Explorer</h1>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
 
-                <p>Welcome to CollectionBuilder-Sheets!</p>
+                <p>Welcome to the ISU University Museums Digital Collection Explorer!</p>
                 
-                <p>Using the options below you can select demo metadata to explore a pre-built collection, or load your own metadata from the web or your local computer. The configurations are temporarily stored in your browser's session storage, so will remain only until you close this window!</p>
+                <p>Using the options below you can select from a list of pre-built collections to explore a variety of curated University Museums collections. You can also create a collection of your own to explore as a digital exhibit by building a CSV of metadata following the instructions we have provided below. The configurations are temporarily stored in your browser's session storage, so will remain only until you close this window!</p>
 
                 <div class="accordion my-5" id="cbMetadataOptions">
                     <div class="accordion-item">
                         <h2 class="accordion-header">
                             <button class="accordion-button fs-3" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
-                            Select Demo Metadata
+                            Select a Pre-Built Collection
                             </button>
                         </h2>
                         <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#cbMetadataOptions">
                             <div class="accordion-body">
-                                <p>Select one of our example collections</p>
+                                <p>Choose from one of our curated topical collections</p>
                                 <p>
                                     <form id="demoMetadata" onsubmit="cbMetadataSelector(this.cbDemoMetadataSelect.value); return false;">
                                         <div class="input-group">
                                             <select name="cbDemoMetadataSelect" class="form-select" aria-label="Select demo metadata option">
-                                                <option selected value="https://collectionbuilder.github.io/collectionbuilder-sheets/assets/demo-metadata.csv">Default Demo Metadata</option>
-                                                <option value="https://raw.githubusercontent.com/CollectionBuilder/collectionbuilder-sample-data/main/psychiana_cbdemo_gh.csv">Psychiana Demo</option>
-                                                <option value="https://raw.githubusercontent.com/CollectionBuilder/collectionbuilder-sample-data/main/watkins_cbdemo_gh.csv">Watkins Mine Interiors Demo</option>
-                                                <option value="https://raw.githubusercontent.com/CollectionBuilder/collectionbuilder-sample-data/main/idaho_cities_cbdemo_urls.csv">Idaho Cities Demo</option>
-                                                <option value="https://raw.githubusercontent.com/CollectionBuilder/collectionbuilder-sample-data/main/nwpostcards_cbdemo_urls.csv">Northwest Historical Postcards Demo</option>
+                                                <option selected value="/assets/museum_collection_metadata/knoll-collection_university-museums-explorer.csv">Knoll Collection</option>
+                                                <option value="/assets/museum_collection_metadata/physical-sciences_university-museums-explorer.csv">Physical Sciences Collection</option>
+                                                <option value="/assets/museum_collection_metadata/residence-hall-collection_university-museums-explorer.csv">Residence Hall Collection</option>
+                                                <option value="/assets/museum_collection_metadata/history-iowa-hist370_university-museums-explorer.csv">History of Iowa (Hist 370)Collection</option>
+                                                <option value="/assets/museum_collection_metadata/art-h-382_university-museums-explorer.csv">Art and Architecture of Asia (Art H 382) Collection</option>
                                             </select>
                                             
                                             <button class="btn btn-dark" type="submit">
