@@ -19,7 +19,7 @@ function pageInit(items) {
 }
 
 /* function to retrieve metadata, parse, add to sessionStorage, and init page */ 
-function cbGetMetadata(metadata_url) {
+function cbGetMetadata(metadata_url, onComplete) {
     /* add loading icon while getting csv */ 
     var loadingIcon = document.createElement("div");
     loadingIcon.classList.add("text-center", "p-4");
@@ -34,6 +34,9 @@ function cbGetMetadata(metadata_url) {
             sessionStorage.setItem("cb_items_store", JSON.stringify(cb_items));
             pageInit(cb_items);
             loadingIcon.classList.add('d-none');
+            if (onComplete) {
+                onComplete(results);
+            }
         },
         error: (err) => {
             console.log("There is an error parsing your CSV! Please check the configured URL or file. The most common issue is incorrect filename, path, or URL so that your CSV is not found.");
@@ -43,14 +46,16 @@ function cbGetMetadata(metadata_url) {
 
 /* function used by set up modal to set metadata */ 
 function cbMetadataSelector(metadata_url) { 
+    var metadataStorageValue = typeof metadata_url === "string" ? metadata_url : "";
     // record in session store
-    sessionStorage.setItem("cb_metadata_set", metadata_url);
+    sessionStorage.setItem("cb_metadata_set", metadataStorageValue);
     // remove old session store
     sessionStorage.removeItem("cb_items_store");
     // give url to papa parse
-    cbGetMetadata(metadata_url);
-    // redirect to home
-    window.location.href = "{{ '/' | relative_url }}";
+    cbGetMetadata(metadata_url, function () {
+        // redirect after metadata is ready so local paths and uploaded files persist reliably
+        window.location.href = "{{ '/' | relative_url }}";
+    });
 }
 {% if site.development-mode == true %}
 /* function used by dev buttons to reload metadata */
@@ -88,8 +93,8 @@ if (queryString.has('csv') && queryString.get('csv').trim().length > 0) {
     // if items are already in sessionStorage init page
     cb_items = JSON.parse(sessionStorage.getItem("cb_items_store"));
     pageInit(cb_items);
-} else if (sessionStorage.getItem("cb_metadata_set") && sessionStorage.getItem("cb_metadata_set").includes("https://")) {
-    // if temporary metadata is set
+} else if (sessionStorage.getItem("cb_metadata_set") && sessionStorage.getItem("cb_metadata_set").trim().length > 0) {
+    // if temporary metadata is set, restore it whether it is a web URL or a local site path
     cbGetMetadata(sessionStorage.getItem("cb_metadata_set"));
 } else if (config_metadata != "") { 
     // if metadata is configured but not yet loaded
